@@ -224,7 +224,7 @@ def test_aio_runtime_uses_shared_aio_base_overlay() -> None:
     dockerfile = _read("Dockerfile")
     service = _read("rootfs/etc/services.d/nanoclaw/run")
 
-    assert "FROM jsonbored/aio-base:s6-3.2.1.0@" in dockerfile  # nosec B101
+    assert "FROM jsonbored/aio-base:s6-3.2.3.2@" in dockerfile  # nosec B101
     assert "COPY --from=aio-base /aio-overlay/ /" in dockerfile  # nosec B101
     assert "aio-harden pre" in dockerfile  # nosec B101
     assert "aio-harden post" in dockerfile  # nosec B101
