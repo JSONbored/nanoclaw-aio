@@ -12,7 +12,7 @@ ARG TELEGRAM_ADAPTER_VERSION=4.41.1
 
 FROM jsonbored/aio-base:s6-3.2.1.0@sha256:07db479a01a95ba28480b4605f5d1cc8bedb574b77cf167ee46e29b9558fee90 AS aio-base
 
-FROM node:24-slim@sha256:24dc26ef1e3c3690f27ebc4136c9c186c3133b25563ae4d7f0692e4d1fe5db0e AS build
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -66,7 +66,7 @@ RUN git apply /tmp/unraid-host-paths.patch && \
     pnpm run build && \
     rm -rf .git /tmp/unraid-host-paths.patch ~/.local/share/pnpm/store
 
-FROM node:24-slim@sha256:24dc26ef1e3c3690f27ebc4136c9c186c3133b25563ae4d7f0692e4d1fe5db0e
+FROM node:24-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
 
 ARG UPSTREAM_VERSION
 ARG UPSTREAM_COMMIT
