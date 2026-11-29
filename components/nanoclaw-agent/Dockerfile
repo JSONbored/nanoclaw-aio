@@ -17,7 +17,7 @@ RUN git clone https://github.com/nanocoai/nanoclaw.git . && \
     git checkout "${UPSTREAM_COMMIT}" && \
     rm -rf .git
 
-FROM node:22.23.5-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+FROM node:22.23.5-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
