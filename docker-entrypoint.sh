@@ -95,6 +95,35 @@ seed_runtime_layout() {
 	chown -R node:node "${APPDATA_DIR}" /home/node/.config
 }
 
+# NanoClaw settings that keep upstream's default only when absent: an empty value
+# (Unraid's blank field) would override it, for example lifting the agent PIDs cap.
+OPTIONAL_SETTINGS=(
+	DEFAULT_AGENT_PROVIDER
+	NANOCLAW_DEFAULT_MODEL
+	NANOCLAW_FAST_MODE
+	CONTAINER_CPU_LIMIT
+	CONTAINER_MEMORY_LIMIT
+	CONTAINER_PIDS_LIMIT
+	NANOCLAW_EGRESS_LOCKDOWN
+	NANOCLAW_EGRESS_NETWORK
+	NANOCLAW_GATEWAY_READ_ONLY_HOSTS
+	NANOCLAW_GATEWAY_UNCREDENTIALED_READS
+	NANOCLAW_ABSOLUTE_CEILING_MS
+	NANOCLAW_CLAIM_STUCK_MS
+	WEBHOOK_HOST
+	WEBHOOK_PORT
+	NANOCLAW_TEMPLATES_DIR
+)
+
+drop_blank_optional_settings() {
+	local key
+	for key in "${OPTIONAL_SETTINGS[@]}"; do
+		if [[ -z ${!key-} ]]; then
+			unset "${key}"
+		fi
+	done
+}
+
 write_runtime_env() {
 	local env_file="${RUNTIME_ROOT}/.env"
 	local container_env_file="${RUNTIME_ROOT}/data/env/env"
@@ -110,11 +139,6 @@ write_runtime_env() {
 		ASSISTANT_HAS_OWN_NUMBER
 		CONTAINER_IMAGE
 		CONTAINER_IMAGE_BASE
-		CONTAINER_TIMEOUT
-		IDLE_TIMEOUT
-		CONTAINER_MAX_OUTPUT_SIZE
-		MAX_MESSAGES_PER_PROMPT
-		MAX_CONCURRENT_CONTAINERS
 		LOG_LEVEL
 		TZ
 		NANOCLAW_HOST_APPDATA_DIR
@@ -125,6 +149,11 @@ write_runtime_env() {
 	: >"${env_file}"
 	for key in "${keys[@]}"; do
 		printf '%s=%s\n' "${key}" "${!key-}" >>"${env_file}"
+	done
+	for key in "${OPTIONAL_SETTINGS[@]}"; do
+		if [[ -n ${!key-} ]]; then
+			printf '%s=%s\n' "${key}" "${!key}" >>"${env_file}"
+		fi
 	done
 	cp "${env_file}" "${container_env_file}"
 	chown node:node "${env_file}" "${container_env_file}"
@@ -174,6 +203,7 @@ main() {
 	export CONTAINER_IMAGE
 	log "Preparing NanoClaw ${NANOCLAW_AIO_VERSION:-AIO} runtime..."
 	seed_runtime_layout
+	drop_blank_optional_settings
 	write_runtime_env
 	touch "${READY_MARKER}"
 	rm -f "${WAITING_MARKER}" "${SOCKET_FAILURE_MARKER}" "${SMOKE_MARKER}"

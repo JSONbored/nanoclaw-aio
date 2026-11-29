@@ -100,3 +100,23 @@ def test_smoke_mode_can_see_configured_agent_image(runtime: DockerRuntime) -> No
             container.wait_for_log("Smoke mode initialized /appdata")
             result = container.exec('docker image inspect "$CONTAINER_IMAGE"')
             assert AGENT_IMAGE in result.stdout  # nosec B101
+
+
+def test_blank_optional_settings_keep_upstream_defaults(runtime: DockerRuntime) -> None:
+    with temp_dir("nanoclaw-aio-appdata") as appdata:
+        with runtime.container(
+            appdata=appdata,
+            env_overrides={
+                "SMOKE_TEST_MODE": "true",
+                "CONTAINER_PIDS_LIMIT": "",
+                "WEBHOOK_PORT": "",
+                "CONTAINER_MEMORY_LIMIT": "8g",
+            },
+        ) as container:
+            container.wait_for_log("Smoke mode initialized /appdata")
+            env_file = container.read_file("/appdata/runtime/.env").splitlines()
+            assert "CONTAINER_MEMORY_LIMIT=8g" in env_file  # nosec B101
+            written = {line.split("=", 1)[0] for line in env_file}
+            assert "CONTAINER_PIDS_LIMIT" not in written  # nosec B101
+            assert "WEBHOOK_PORT" not in written  # nosec B101
+            assert "CONTAINER_TIMEOUT" not in written  # nosec B101
