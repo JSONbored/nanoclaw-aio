@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## v2026.11.0-aio.3 - 2026-11-29
+
+### Features
+
+- Offer NanoClaw v2's settings and retire five it no longer reads
+
 ## v2026.11.0-aio.2 - 2026-11-28
 
 ### Build
