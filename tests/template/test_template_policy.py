@@ -34,11 +34,21 @@ def _expected_v2_targets() -> set[str]:
         "ONECLI_API_KEY",
         "CONTAINER_IMAGE",
         "CONTAINER_IMAGE_BASE",
-        "CONTAINER_TIMEOUT",
-        "IDLE_TIMEOUT",
-        "CONTAINER_MAX_OUTPUT_SIZE",
-        "MAX_MESSAGES_PER_PROMPT",
-        "MAX_CONCURRENT_CONTAINERS",
+        "DEFAULT_AGENT_PROVIDER",
+        "NANOCLAW_DEFAULT_MODEL",
+        "NANOCLAW_FAST_MODE",
+        "CONTAINER_CPU_LIMIT",
+        "CONTAINER_MEMORY_LIMIT",
+        "CONTAINER_PIDS_LIMIT",
+        "NANOCLAW_EGRESS_LOCKDOWN",
+        "NANOCLAW_EGRESS_NETWORK",
+        "NANOCLAW_GATEWAY_READ_ONLY_HOSTS",
+        "NANOCLAW_GATEWAY_UNCREDENTIALED_READS",
+        "NANOCLAW_ABSOLUTE_CEILING_MS",
+        "NANOCLAW_CLAIM_STUCK_MS",
+        "WEBHOOK_HOST",
+        "WEBHOOK_PORT",
+        "NANOCLAW_TEMPLATES_DIR",
         "LOG_LEVEL",
         "ASSISTANT_NAME",
         "ASSISTANT_HAS_OWN_NUMBER",
@@ -224,7 +234,7 @@ def test_aio_runtime_uses_shared_aio_base_overlay() -> None:
     dockerfile = _read("Dockerfile")
     service = _read("rootfs/etc/services.d/nanoclaw/run")
 
-    assert "FROM jsonbored/aio-base:s6-3.2.1.0@" in dockerfile  # nosec B101
+    assert "FROM jsonbored/aio-base:s6-3.2.3.2@" in dockerfile  # nosec B101
     assert "COPY --from=aio-base /aio-overlay/ /" in dockerfile  # nosec B101
     assert "aio-harden pre" in dockerfile  # nosec B101
     assert "aio-harden post" in dockerfile  # nosec B101

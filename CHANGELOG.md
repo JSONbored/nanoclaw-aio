@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## v2026.11.0-aio.3 - 2026-11-29
+
+### Features
+
+- Offer NanoClaw v2's settings and retire five it no longer reads
+
+## v2026.11.0-aio.2 - 2026-11-28
+
+### Build
+
+- Move to the shared aio-base s6-overlay 3.2.3.2
+
 ## v2026.11.0-aio.1 - 2026-11-24
 
 ### Fixes
